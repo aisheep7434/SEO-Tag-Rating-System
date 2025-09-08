@@ -1,0 +1,50 @@
+当然可以 👍 我帮你写一个专门给 **Claude Code** 的提示词，让它直接帮你生成这个 **SEO 元标签交互检查器（MVP版）** 的代码。这个提示词会明确需求、功能范围和技术栈。
+
+你可以直接复制下面的内容给 Claude Code：
+
+---
+
+**提示词（Prompt for Claude Code）：**
+
+你是一名经验丰富的全栈开发工程师。请帮我实现一个 **SEO 元标签交互检查器（MVP版）**，核心功能如下：
+
+### 功能需求
+
+1. 输入框：用户输入一个 URL，点击“检查”。
+2. 抓取并解析该页面 HTML（Node.js/Next.js API Route）。
+
+   * 提取字段：`<title>`、`meta[name=description]`、`link[rel=canonical]`、Open Graph（og\:title、og\:description、og\:image、og\:url）、Twitter Card（twitter\:card、twitter\:title、twitter\:description、twitter\:image）。
+3. 校验规则：
+
+   * Title 存在，30–60 字符。
+   * Meta Description 存在，50–160 字符。
+   * Canonical 存在且为绝对 URL。
+   * Open Graph、Twitter Card 必须包含核心字段。
+4. 返回结构化结果（JSON），包含：
+
+   * 每个标签的值
+   * 校验状态（通过/警告/错误）
+   * 建议文本
+   * 总分（100 分制，按权重计算：Title 30%、Description 25%、Canonical 15%、OG 15%、Twitter 15%）
+5. 前端展示：
+
+   * 结果卡片化展示
+   * Google SERP 预览（标题/描述截断效果）
+   * 社交卡片预览（OG + Twitter）
+   * 总分及问题概览
+
+### 技术栈
+
+* **后端**：Next.js API Route + `axios`/`node-fetch` + `cheerio`（用于 HTML 解析）
+* **前端**：Next.js + React + TailwindCSS
+* **组件**：使用卡片布局（标题、标签、预览区）
+
+### 输出要求
+
+* 给出后端 API 代码（抓取 + 解析 + 校验 + JSON 返回）。
+* 给出前端页面代码（输入框 + 调用 API + 渲染结果 + 预览）。
+* 代码需可直接运行在 Next.js 项目中。
+
+---
+
+要不要我顺便帮你写一个 **Claude Code 可以一步跑通的项目目录结构**（比如 `pages/api/check.js`, `pages/index.js` 等），这样你直接贴过去就能运行？
